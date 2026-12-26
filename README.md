@@ -4,6 +4,9 @@ A modern, interactive static website for **Maeesha Bliss**, a calm beauty and br
 
 🔗 **Live Site:** [https://cyber-mood.github.io/MAEESHA-BLISS/](https://cyber-mood.github.io/MAEESHA-BLISS/)
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7f84769b-d894-4d76-a9be-4b4500027011" />
+
+
 ---
 
 ## Key Features
