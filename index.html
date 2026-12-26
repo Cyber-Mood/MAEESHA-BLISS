@@ -1,166 +1,1136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Maeesha Bliss — Hair, Skin &amp; Makeup Studio</title>
+    <meta name="description" content="Maeesha Bliss is a calm Sylhet beauty studio offering haircuts, soft bridal glam, organic facials, bridal timelines, custom bundles, and digital gift vouchers.">
+    <meta name="theme-color" content="#2d1036">
+
+    <!-- Custom Plum & Champagne Gold "MB" Brand Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23542066'/%3E%3Cstop offset='100%25' stop-color='%231d0824'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%23e6c57a' stroke-width='1.8' stroke-opacity='0.75'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' font-style='italic' fill='%23f2d590'%3EMB%3C/text%3E%3C/svg%3E">
+
+    <!-- Social Share Preview Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Maeesha Bliss — Hair, Skin &amp; Makeup Studio">
+    <meta property="og:description" content="A calm Sylhet studio for thoughtful haircuts, skin-like bridal makeup, organic facials, custom bundles, and metallic gift vouchers.">
+    <meta property="og:image" content="https://images.pexels.com/photos/7750114/pexels-photo-7750114.jpeg?auto=compress&cs=tinysrgb&w=1200">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Maeesha Bliss — Hair, Skin &amp; Makeup Studio">
+    <meta name="twitter:description" content="Thoughtful hair, skin, and bridal care in a calm Sylhet studio.">
+    <meta name="twitter:image" content="https://images.pexels.com/photos/7750114/pexels-photo-7750114.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
-    <title>Maeesha Bliss</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header Section -->
-    <nav class="navbar">
-        <div class="logo"></i>Maeesha <span>Bliss</span></div>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#about">About Us</a>
-            <a href="#footer">Contact</a>
-        </div>
-    </nav>
+    <!-- Subtle Analog Paper Grain Overlay -->
+    <div class="film-grain" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero" style="background: url('https://images.pexels.com/photos/4938510/pexels-photo-4938510.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1') center/cover no-repeat; height: 100vh;">
-        <div class="hero-content">
-            <h2>Discover Your Beauty</h2>
-            <p>At Maeesha Bliss, we believe in enhancing your natural beauty with personalized treatments and top-tier products.</p>
-            <div class="hero-buttons">
-                <button><a href="#appointment">Book an Appointment</a></button>
-                <button><a href="#services" class="contact">View Our Services</a></button>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="logo">Maeesha <span>Bliss</span></a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="#services" class="nav-link">Menu</a>
+                <a href="#color-story" class="nav-link">Moods</a>
+                <a href="#customizer" class="nav-link">Bridal</a>
+                <a href="#gift-card" class="nav-link">Gift Card</a>
+                <a href="#drape-studio" class="nav-link">Drape Studio</a>
+                <a href="#gallery" class="nav-link">Studio</a>
+                <a href="#appointment" class="btn btn-accent nav-cta">Book a Slot</a>
+            </nav>
+
+            <div class="nav-tools">
+                <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch to Night Mode" title="Plum Day / Noir Night">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="status-pill reveal" id="studioStatus">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking studio hours...</span>
+                </div>
+
+                <h1 class="hero-title reveal">
+                    Quiet care for hair, <br>skin &amp; <em>celebration.</em>
+                </h1>
+
+                <p class="hero-subtitle reveal">
+                    A calm Sylhet studio for thoughtful haircuts, skin-like bridal makeup, and unhurried botanical facials—built around authentic kits and uncrowded appointments.
+                </p>
+
+                <div class="hero-actions reveal">
+                    <a href="#appointment" class="btn btn-accent btn-lg">Book an Appointment <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="#gift-card" class="btn btn-plum-hero btn-lg"><i class="fa-solid fa-gift"></i> Create a Gift Card</a>
+                </div>
+
+                <div class="saved-booking-pill hidden" id="savedBookingPill">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span id="savedBookingText"></span>
+                    <button type="button" class="pill-view-btn" id="viewSavedPassBtn">View Pass</button>
+                    <button type="button" class="pill-dismiss-btn" id="clearSavedBooking" aria-label="Dismiss reminder">&times;</button>
+                </div>
+            </div>
+
+            <div class="hero-glass-bar reveal">
+                <div class="glass-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div><strong>Zindabazar, Sylhet</strong><span>Calm Women's Studio</span></div>
+                </div>
+                <div class="glass-divider"></div>
+                <div class="glass-item">
+                    <i class="fa-solid fa-spa"></i>
+                    <div><strong>100% Authentic Kits</strong><span>Humidity-Proof &amp; Skin-First</span></div>
+                </div>
+                <div class="glass-divider"></div>
+                <div class="glass-item">
+                    <i class="fa-regular fa-clock"></i>
+                    <div><strong>Sat–Thu: 10 AM – 8 PM</strong><span>Fri: 3 PM – 9 PM</span></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Appointment Form Section -->
-    <section id="appointment" class="appointment">
+    <!-- Editorial Marquee -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Hair Artistry</span><i class="fa-solid fa-diamond"></i>
+            <span>Soft Bridal Glam</span><i class="fa-solid fa-diamond"></i>
+            <span>Botanical Facials</span><i class="fa-solid fa-diamond"></i>
+            <span>Gel &amp; Halal Nails</span><i class="fa-solid fa-diamond"></i>
+            <span>Keratin &amp; Scalp Spa</span><i class="fa-solid fa-diamond"></i>
+            <span>Bespoke Gift Vouchers</span><i class="fa-solid fa-diamond"></i>
+            <span>Hair Artistry</span><i class="fa-solid fa-diamond"></i>
+            <span>Soft Bridal Glam</span><i class="fa-solid fa-diamond"></i>
+            <span>Botanical Facials</span><i class="fa-solid fa-diamond"></i>
+            <span>Gel &amp; Halal Nails</span><i class="fa-solid fa-diamond"></i>
+            <span>Keratin &amp; Scalp Spa</span><i class="fa-solid fa-diamond"></i>
+            <span>Bespoke Gift Vouchers</span><i class="fa-solid fa-diamond"></i>
+        </div>
+    </div>
+
+    <!-- Services Menu -->
+    <section id="services" class="section">
         <div class="container">
-            <h2>Book an Appointment</h2>
-            <form>
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" required>
+            <div class="section-header reveal">
+                <span class="eyebrow">Service Menu</span>
+                <h2>What we do <em>best</em></h2>
+                <p>Transparent rates in Taka with zero hidden charges. Tap any service to select it straight into your booking form.</p>
+            </div>
 
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" required>
+            <div class="filter-tabs reveal" role="tablist" aria-label="Filter services">
+                <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="filter-btn" data-filter="hair" role="tab" aria-selected="false">Hair</button>
+                <button type="button" class="filter-btn" data-filter="makeup" role="tab" aria-selected="false">Makeup</button>
+                <button type="button" class="filter-btn" data-filter="spa" role="tab" aria-selected="false">Skin &amp; Nails</button>
+            </div>
 
-                <label for="date">Preferred Date:</label>
-                <input type="date" id="date" name="date" required>
+            <div class="service-grid" id="serviceGrid">
+                <article class="service-card reveal" data-category="hair">
+                    <div class="service-media">
+                        <img src="https://images.pexels.com/photos/7755512/pexels-photo-7755512.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Hair dryer, brushes, and combs arranged on a counter" loading="lazy">
+                        <span class="service-tag">Hair</span>
+                        <span class="service-price">৳1,200</span>
+                    </div>
+                    <div class="service-body">
+                        <span class="service-meta"><i class="fa-regular fa-clock"></i> 60 mins</span>
+                        <h3>Haircut &amp; Blowout</h3>
+                        <p>Wash, tailored cut that grows out gracefully, and a soft blowout sealed with heat-protectant serum.</p>
+                        <button type="button" class="btn-text book-trigger" data-service="Haircut & Blowout">
+                            Reserve this <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
 
-                <label for="service">Choose Service:</label>
-                <select id="service" name="service" required>
-                    <option value="hair">Hair Styling</option>
-                    <option value="makeup">Makeup</option>
-                    <option value="spa">Spa Treatments</option>
-                </select>
+                <article class="service-card reveal" data-category="makeup">
+                    <div class="service-media">
+                        <img src="https://images.pexels.com/photos/27491259/pexels-photo-27491259.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Lipstick and makeup brush on dark textured mat" loading="lazy">
+                        <span class="service-tag">Makeup</span>
+                        <span class="service-price">৳3,500</span>
+                    </div>
+                    <div class="service-body">
+                        <span class="service-meta"><i class="fa-regular fa-clock"></i> 75 mins</span>
+                        <h3>Party &amp; Soft Glam</h3>
+                        <p>Breathable, sweat-resistant base matched to your natural undertone—crafted for dawats, dinners, and evenings.</p>
+                        <button type="button" class="btn-text book-trigger" data-service="Party & Soft Glam">
+                            Reserve this <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
 
-                <button type="submit">Submit</button>
-            </form>
+                <article class="service-card reveal" data-category="makeup">
+                    <div class="service-media">
+                        <img src="https://images.pexels.com/photos/37575397/pexels-photo-37575397.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Flat lay of bridal makeup brushes, lipsticks, and jewelry" loading="lazy">
+                        <span class="service-tag">Bridal</span>
+                        <span class="service-price">৳14,500</span>
+                    </div>
+                    <div class="service-body">
+                        <span class="service-meta"><i class="fa-regular fa-clock"></i> 3 hrs</span>
+                        <h3>Bridal Makeover</h3>
+                        <p>Full HD Holud, Biye, or Reception look including skin prep, hair setting, jewelry placement, and draping.</p>
+                        <button type="button" class="btn-text book-trigger" data-service="Bridal Makeover">
+                            Reserve this <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="service-card reveal" data-category="spa">
+                    <div class="service-media">
+                        <img src="https://images.pexels.com/photos/8167169/pexels-photo-8167169.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Botanical face cream jar beside natural driftwood" loading="lazy">
+                        <span class="service-tag">Skin</span>
+                        <span class="service-price">৳2,800</span>
+                    </div>
+                    <div class="service-body">
+                        <span class="service-meta"><i class="fa-regular fa-clock"></i> 75 mins</span>
+                        <h3>Botanical Hydra Facial</h3>
+                        <p>Gentle exfoliation, pore cleanup, soothing mask, and a slow facial massage tailored for humid weather skin.</p>
+                        <button type="button" class="btn-text book-trigger" data-service="Botanical Hydra Facial">
+                            Reserve this <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="service-card reveal" data-category="spa">
+                    <div class="service-media">
+                        <img src="https://images.pexels.com/photos/29100882/pexels-photo-29100882.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Minimalist collection of nail polish bottles" loading="lazy">
+                        <span class="service-tag">Nails</span>
+                        <span class="service-price">৳1,500</span>
+                    </div>
+                    <div class="service-body">
+                        <span class="service-meta"><i class="fa-regular fa-clock"></i> 50 mins</span>
+                        <h3>Gel Manicure &amp; Care</h3>
+                        <p>Neat cuticle care, shaping, builder gel or breathable halal polish, finished with warm rose-oil hand cream.</p>
+                        <button type="button" class="btn-text book-trigger" data-service="Gel Manicure & Care">
+                            Reserve this <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="service-card reveal" data-category="hair">
+                    <div class="service-media">
+                        <img src="https://images.pexels.com/photos/8468019/pexels-photo-8468019.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Flat lay of hair care serums and styling tools" loading="lazy">
+                        <span class="service-tag">Hair Spa</span>
+                        <span class="service-price">৳4,500</span>
+                    </div>
+                    <div class="service-body">
+                        <span class="service-meta"><i class="fa-regular fa-clock"></i> 90 mins</span>
+                        <h3>Keratin &amp; Hair Spa</h3>
+                        <p>Deep scalp detox with warm oil steam followed by frizz-taming silk keratin repair for effortless shine.</p>
+                        <button type="button" class="btn-text book-trigger" data-service="Keratin & Hair Spa">
+                            Reserve this <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
+    <!-- Interactive Color Story & Finish Swatcher -->
+    <section id="color-story" class="section alt-bg">
         <div class="container">
-            <h2>Our Services</h2>
-            <div class="service-cards">
-                <div class="card">
-                    <img src="https://plus.unsplash.com/premium_photo-1669675935927-0ed8935e6600?q=80&w=1888&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Hair Styling" class="service-image">
-                    <h3>Hair Styling</h3>
-                    <p>Trendy haircuts, coloring, and treatments.</p>
+            <div class="section-header reveal">
+                <span class="eyebrow">Signature Aesthetics</span>
+                <h2>Color Story &amp; <em>Finish Swatcher</em></h2>
+                <p>Explore our four signature makeup moods through their exact pigment palettes, skin finishes, and occasion notes—no stock face photos needed.</p>
+            </div>
+
+            <div class="mood-selector reveal" id="moodSelector" role="tablist" aria-label="Makeup Moods">
+                <button type="button" class="mood-tab active" data-mood="maroon" role="tab" aria-selected="true">
+                    <span class="mood-dot" style="background: #6E1C2B;"></span> Sylheti Maroon &amp; Gold
+                </button>
+                <button type="button" class="mood-tab" data-mood="rose" role="tab" aria-selected="false">
+                    <span class="mood-dot" style="background: #C97D84;"></span> Soft Rose Dew
+                </button>
+                <button type="button" class="mood-tab" data-mood="pearl" role="tab" aria-selected="false">
+                    <span class="mood-dot" style="background: #D9BEA3;"></span> Champagne Pearl
+                </button>
+                <button type="button" class="mood-tab" data-mood="espresso" role="tab" aria-selected="false">
+                    <span class="mood-dot" style="background: #4A2C22;"></span> Smoky Espresso
+                </button>
+            </div>
+
+            <div class="mood-board reveal" id="moodBoard">
+                <div class="mood-info">
+                    <div class="mood-badges">
+                        <span class="mood-badge" id="moodFinish">Velvet Satin Finish</span>
+                        <span class="mood-badge outline" id="moodOccasion">Biye &amp; Traditional Bridal</span>
+                    </div>
+                    <h3 id="moodTitle">Sylheti Maroon &amp; Antique Gold</h3>
+                    <p id="moodDesc">Rich crimson lip depth balanced with antique bronze-gold shimmer on the lids and a softly diffused warm terracotta cheek—formulated to stay crisp under stage lights.</p>
+
+                    <div class="mood-specs">
+                        <div>
+                            <span>Base Texture</span>
+                            <strong id="moodBase">Humidity-Lock Satin Matte</strong>
+                        </div>
+                        <div>
+                            <span>Wear Time</span>
+                            <strong id="moodWear">12–14 Hours</strong>
+                        </div>
+                        <div>
+                            <span>Best Paired With</span>
+                            <strong id="moodPair">Benarasi, Jamdani &amp; Gold Jewelry</strong>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-accent" id="applyMoodBtn">
+                        Request This Mood in Booking <i class="fa-solid fa-arrow-right"></i>
+                    </button>
                 </div>
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1598121443852-ff347aff7520?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Makeup" class="service-image">
-                    <h3>Makeup</h3>
-                    <p>Professional makeup for all occasions.</p>
-                </div>
-                <div class="card">
-                    <img src="https://plus.unsplash.com/premium_photo-1679430887921-31e1047e5b55?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Spa Treatments" class="service-image">
-                    <h3>Spa</h3>
-                    <p>Relaxing massages and skincare treatments.</p>
+
+                <div class="mood-palette-panel" id="lightingStage">
+                    <div class="lighting-ambient-glow" id="lightingGlow" aria-hidden="true"></div>
+
+                    <div class="palette-head">
+                        <span>Curated Pigment Swatches</span>
+                        <small id="activeSwatchLabel">Tap any shade to inspect</small>
+                    </div>
+
+                    <div class="swatch-stage" id="swatchStage">
+                        <div class="swatch-strip" id="swatchStrip"></div>
+                        <div class="swatch-detail-box" id="swatchDetailBox">
+                            <span class="swatch-detail-chip" id="swatchDetailChip"></span>
+                            <div>
+                                <strong id="swatchDetailName">Royal Sindoor Velvet</strong>
+                                <p id="swatchDetailNote">Deep blue-toned maroon lip pigment that brightens every undertone.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bridal Lighting Lab (Kelvin Slider) -->
+                    <div class="lighting-lab">
+                        <div class="lighting-lab-head">
+                            <span><i class="fa-solid fa-sun"></i> Bridal Lighting Lab</span>
+                            <strong id="kelvinReadout">5200K · Sunlight Nikah</strong>
+                        </div>
+
+                        <div class="kelvin-slider-wrap">
+                            <input type="range" id="kelvinSlider" min="2700" max="6500" step="100" value="5200" aria-label="Lighting color temperature in Kelvin">
+                        </div>
+
+                        <div class="kelvin-presets">
+                            <button type="button" class="kelvin-preset" data-kelvin="2700">Candlelit Biye (2700K)</button>
+                            <button type="button" class="kelvin-preset active" data-kelvin="5200">Sunlight Nikah (5200K)</button>
+                            <button type="button" class="kelvin-preset" data-kelvin="6500">Camera Flash (6500K)</button>
+                        </div>
+
+                        <p class="lighting-note" id="lightingNote">True natural daylight — base and pigments read clean with zero harshness.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing">
+    <!-- Curated Packages -->
+    <section id="pricing" class="section">
         <div class="container">
-            <h2>Pricing</h2>
-            <div class="pricing-table">
-                <div class="pricing-card">
-                    <h3>Basic Package</h3>
-                    <p>$50</p>
-                    <ul class="pricing-list">
-                        <li> Haircut</li>
-                        <li> Basic Makeup</li>
-                        <li> Manicure</li>
+            <div class="section-header reveal">
+                <span class="eyebrow">Ready-Made Bundles</span>
+                <h2>Packages &amp; <em>Pricing</em></h2>
+                <p>Toggle Regulars Pass to view our 20% returning-client rate on ready-made packages.</p>
+
+                <div class="billing-toggle" role="group" aria-label="Pricing mode">
+                    <span class="toggle-label active" id="singleLabel">Single Visit</span>
+                    <button type="button" class="switch-btn" id="pricingSwitch" role="switch" aria-checked="false" aria-label="Toggle Regulars Pass pricing">
+                        <span class="switch-knob"></span>
+                    </button>
+                    <span class="toggle-label" id="memberLabel">Regulars Pass <small class="save-badge">-20%</small></span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <span class="tier-label">Monthly Reset</span>
+                    <h3>Everyday Refresh</h3>
+                    <div class="price-display">
+                        <span class="currency">৳</span>
+                        <span class="amount" data-single="2,400" data-member="1,920">2,400</span>
+                        <span class="period">/ visit</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Haircut &amp; Blowout</li>
+                        <li><i class="fa-solid fa-check"></i> Classic Manicure</li>
+                        <li><i class="fa-solid fa-check"></i> Eyebrow Threading &amp; Cleanup</li>
+                        <li><i class="fa-solid fa-check"></i> Warm Herbal Tea</li>
                     </ul>
+                    <button type="button" class="btn btn-outline-dark btn-full package-trigger" data-package="Everyday Refresh Package">Choose Refresh</button>
                 </div>
-                <div class="pricing-card">
-                    <h3>Premium Package</h3>
-                    <p>$100</p>
-                    <ul class="pricing-list">
-                        <li> Hair Styling</li>
-                        <li> Professional Makeup</li>
-                        <li> Spa Treatment</li>
+
+                <div class="pricing-card featured reveal">
+                    <div class="popular-ribbon">Most Booked</div>
+                    <span class="tier-label">Eid &amp; Events</span>
+                    <h3>Festive Ready</h3>
+                    <div class="price-display">
+                        <span class="currency">৳</span>
+                        <span class="amount" data-single="5,800" data-member="4,640">5,800</span>
+                        <span class="period">/ visit</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Party &amp; Soft Glam Makeup</li>
+                        <li><i class="fa-solid fa-check"></i> Hair Styling &amp; Setting</li>
+                        <li><i class="fa-solid fa-check"></i> Express Glow Facial (45 min)</li>
+                        <li><i class="fa-solid fa-check"></i> Gel Manicure &amp; Dupatta Pinning</li>
                     </ul>
+                    <button type="button" class="btn btn-accent btn-full package-trigger" data-package="Festive Ready Package">Choose Festive Ready</button>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <span class="tier-label">Wedding Day</span>
+                    <h3>Bridal Suite</h3>
+                    <div class="price-display">
+                        <span class="currency">৳</span>
+                        <span class="amount" data-single="18,500" data-member="14,800">18,500</span>
+                        <span class="period">/ event</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Private Bridal Room &amp; Senior Artist</li>
+                        <li><i class="fa-solid fa-check"></i> Full HD Bridal Makeup &amp; Hair</li>
+                        <li><i class="fa-solid fa-check"></i> Pre-Wedding Botanical Facial</li>
+                        <li><i class="fa-solid fa-check"></i> Manicure, Pedicure &amp; Draping</li>
+                    </ul>
+                    <button type="button" class="btn btn-outline-dark btn-full package-trigger" data-package="Bridal Suite Package">Choose Bridal Suite</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Us Section-->
-    <section id="about" class="about">
-        <div class="about-container">
-            <div class="about-img">
-                <img src="https://images.unsplash.com/photo-1603274737277-f43f54446c7b?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="About Us">
+    <!-- Bridal & Event Package Customizer -->
+    <section id="customizer" class="section alt-bg">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Build Your Own</span>
+                <h2>Bridal &amp; Event <em>Customizer</em></h2>
+                <p>Combine wedding events and bridesmaids—unlock 10% off when pairing 2 looks, or 15% off for 3 or more.</p>
             </div>
-            <div class="about-text">
-                <h2>About Us</h2>
-                <p>At Maeesha Bliss, we believe in delivering unmatched quality and an unforgettable experience. Our team of experts is here to make you look and feel your best. We use only premium products, ensuring that every service we provide meets the highest standards of excellence.</p>
-                <p>Our mission is to create a welcoming environment where every client feels valued and pampered. We offer a range of beauty services tailored to meet your individual needs, because at Maeesha Bliss, your beauty is our passion!</p>
+
+            <div class="customizer-layout reveal">
+                <div class="customizer-controls">
+                    <div class="customizer-options" id="customizerOptions">
+                        <label class="custom-option">
+                            <input type="checkbox" class="custom-check" value="Holud Glam & Floral Hair" data-price="8500">
+                            <div class="option-card">
+                                <div class="option-top">
+                                    <strong>Holud Glam &amp; Floral Hair</strong>
+                                    <span>৳8,500</span>
+                                </div>
+                                <p>Dewy warm-toned look, fresh flower hair setting &amp; saree pinning.</p>
+                            </div>
+                        </label>
+
+                        <label class="custom-option">
+                            <input type="checkbox" class="custom-check" value="Biye / Nikah HD Bridal" data-price="14500" checked>
+                            <div class="option-card">
+                                <div class="option-top">
+                                    <strong>Biye / Nikah HD Bridal</strong>
+                                    <span>৳14,500</span>
+                                </div>
+                                <p>Full traditional HD bridal look, jewelry setting &amp; veil draping.</p>
+                            </div>
+                        </label>
+
+                        <label class="custom-option">
+                            <input type="checkbox" class="custom-check" value="Reception Couture Look" data-price="13500">
+                            <div class="option-card">
+                                <div class="option-top">
+                                    <strong>Reception Couture Look</strong>
+                                    <span>৳13,500</span>
+                                </div>
+                                <p>Modern sculpted glam, textured waves or sleek bun, and satin finish.</p>
+                            </div>
+                        </label>
+
+                        <label class="custom-option">
+                            <input type="checkbox" class="custom-check" value="Pre-Bridal Hydra Facial & Hair Spa" data-price="5200">
+                            <div class="option-card">
+                                <div class="option-top">
+                                    <strong>Pre-Bridal Facial &amp; Hair Spa</strong>
+                                    <span>৳5,200</span>
+                                </div>
+                                <p>Booked 4–5 days prior for calm, hydrated skin and glossy hair.</p>
+                            </div>
+                        </label>
+
+                        <label class="custom-option">
+                            <input type="checkbox" class="custom-check" value="Bridal Nails & Spa Pedicure" data-price="2800">
+                            <div class="option-card">
+                                <div class="option-top">
+                                    <strong>Bridal Nails &amp; Spa Pedicure</strong>
+                                    <span>৳2,800</span>
+                                </div>
+                                <p>Custom gel extensions or pearl-sheen manicure + soothing foot soak.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="stepper-box">
+                        <div>
+                            <strong>Bridesmaids / Family Soft Glam</strong>
+                            <span>৳3,200 per person (makeup + hair setting)</span>
+                        </div>
+                        <div class="stepper">
+                            <button type="button" id="bridesmaidMinus" aria-label="Remove bridesmaid"><i class="fa-solid fa-minus"></i></button>
+                            <span id="bridesmaidCount">0</span>
+                            <button type="button" id="bridesmaidPlus" aria-label="Add bridesmaid"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <aside class="customizer-summary">
+                    <div class="tier-progress">
+                        <div class="tier-progress-head">
+                            <span id="tierStatusText">Add 1 more item to unlock 10% off</span>
+                            <strong id="tierDiscountBadge">0% OFF</strong>
+                        </div>
+                        <div class="progress-rail"><div class="progress-fill" id="tierProgressFill"></div></div>
+                    </div>
+
+                    <h3>Your Custom Bundle</h3>
+                    <ul class="bundle-list" id="bundleList"></ul>
+
+                    <div class="bundle-totals">
+                        <div class="bundle-row"><span>Subtotal</span><span id="bundleSubtotal">৳14,500</span></div>
+                        <div class="bundle-row savings hidden" id="bundleSavingsRow">
+                            <span>Bundle Savings</span><strong id="bundleSavings">-৳0</strong>
+                        </div>
+                        <div class="bundle-final">
+                            <span>Estimated Bundle Total</span>
+                            <strong id="bundleFinalTotal">৳14,500</strong>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-accent btn-full btn-lg" id="applyCustomBundle">
+                        Reserve This Bundle <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </aside>
             </div>
         </div>
     </section>
 
-    <!-- Footer Section -->
+    <!-- Bridal Prep Timeline Generator -->
+    <section id="timeline" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">30-Day Planner</span>
+                <h2>Bridal Prep <em>Timeline Generator</em></h2>
+                <p>Enter your wedding date to map out the ideal studio countdown—complete with checkable milestones saved automatically in your browser.</p>
+            </div>
+
+            <div class="timeline-shell reveal">
+                <div class="timeline-toolbar">
+                    <div class="timeline-date-wrap">
+                        <label for="weddingDateInput"><i class="fa-regular fa-heart"></i> Your Wedding / Main Event Date</label>
+                        <input type="date" id="weddingDateInput">
+                    </div>
+
+                    <div class="timeline-progress-wrap">
+                        <div class="timeline-progress-meta">
+                            <span>Prep Progress</span>
+                            <strong id="timelineProgressText">0 of 5 Done</strong>
+                        </div>
+                        <div class="timeline-bar"><div class="timeline-bar-fill" id="timelineBarFill"></div></div>
+                    </div>
+                </div>
+
+                <div class="timeline-steps" id="timelineSteps"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxury Gift Voucher Card Studio -->
+    <section id="gift-card" class="section alt-bg">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Gift A Moment</span>
+                <h2>Maeesha Bliss <em>Gift Voucher</em></h2>
+                <p>Design a bespoke metallic gift card for birthdays, Eid, or brides-to-be—and download a crisp PNG voucher ready to send or print.</p>
+            </div>
+
+            <div class="gift-layout reveal">
+                <div class="gift-stage">
+                    <div class="voucher-card finish-plum" id="voucherCard">
+                        <div class="voucher-sheen" id="voucherSheen"></div>
+                        <div class="voucher-inner">
+                            <div class="voucher-top">
+                                <div>
+                                    <span class="voucher-brand">Maeesha <em>Bliss</em></span>
+                                    <small class="voucher-sub">Hair, Skin &amp; Makeup Studio · Sylhet</small>
+                                </div>
+                                <span class="voucher-tag">Gift Voucher</span>
+                            </div>
+
+                            <div class="voucher-center">
+                                <span class="voucher-for">Prepared for</span>
+                                <h3 id="previewRecipient">Ilteza Rahman</h3>
+                                <p id="previewMessage">“Take an unhurried afternoon just for yourself.”</p>
+                            </div>
+
+                            <div class="voucher-bottom">
+                                <div class="voucher-meta">
+                                    <span>From <strong id="previewSender">Maeesha</strong></span>
+                                    <code id="previewCode">MB-GIFT-26</code>
+                                </div>
+                                <div class="voucher-value" id="previewAmount">৳5,000</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="stage-hint"><i class="fa-solid fa-wand-magic-sparkles"></i> Hover across the card to preview the metallic foil sheen</p>
+                </div>
+
+                <div class="gift-controls">
+                    <div class="control-block">
+                        <label>Card Finish</label>
+                        <div class="finish-swatches">
+                            <button type="button" class="finish-btn active" data-finish="plum">
+                                <i style="background: linear-gradient(135deg, #2d1036, #5a226c);"></i> Plum Silk
+                            </button>
+                            <button type="button" class="finish-btn" data-finish="gold">
+                                <i style="background: linear-gradient(135deg, #8b6018, #f7e19c 52%, #b88428);"></i> Champagne Gold
+                            </button>
+                            <button type="button" class="finish-btn" data-finish="noir">
+                                <i style="background: linear-gradient(135deg, #121016, #2d2336);"></i> Velvet Noir
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-block">
+                        <label>Voucher Value (BDT)</label>
+                        <div class="amount-pills">
+                            <button type="button" class="amount-pill" data-amount="2000">৳2,000</button>
+                            <button type="button" class="amount-pill" data-amount="3500">৳3,500</button>
+                            <button type="button" class="amount-pill active" data-amount="5000">৳5,000</button>
+                            <button type="button" class="amount-pill" data-amount="10000">৳10,000</button>
+                        </div>
+                        <input type="number" id="customGiftAmount" min="500" max="50000" step="100" placeholder="Or enter custom amount (৳500 – ৳50,000)">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="giftRecipient">Recipient Name</label>
+                            <input type="text" id="giftRecipient" maxlength="28" value="Ilteza Rahman" placeholder="Her name">
+                        </div>
+                        <div class="form-group">
+                            <label for="giftSender">From</label>
+                            <input type="text" id="giftSender" maxlength="24" value="Maeesha" placeholder="Your name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giftNote">Personal Note</label>
+                        <input type="text" id="giftNote" maxlength="68" value="Take an unhurried afternoon just for yourself." placeholder="Short message...">
+                    </div>
+
+                    <div class="gift-actions">
+                        <button type="button" class="btn btn-accent btn-lg" id="downloadVoucherBtn">
+                            <i class="fa-solid fa-download"></i> Download Card (PNG)
+                        </button>
+                        <button type="button" class="btn btn-outline-dark" id="copyCodeBtn">
+                            <i class="fa-regular fa-copy"></i> Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Bridal Fabric Drape Studio -->
+    <section id="drape-studio" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Outfit-to-Look Pairing</span>
+                <h2>The Bridal Fabric <em>Drape Studio</em></h2>
+                <p>Select your saree or lehenga fabric and jewelry finish—see how silk, zari, and metal interact, and get our exact lip, eye, hair, and nail pairing.</p>
+            </div>
+
+            <div class="drape-layout reveal">
+                <!-- Left: Tactile Woven Fabric Swatch Stage -->
+                <div class="drape-stage-col">
+                    <div class="drape-canvas fabric-benarasi" id="drapeCanvas">
+                        <div class="drape-weave" aria-hidden="true"></div>
+                        <div class="drape-folds" aria-hidden="true"></div>
+                        <div class="drape-sheen" id="drapeSheen" aria-hidden="true"></div>
+                        <div class="drape-zari-border" id="drapeZariBorder" aria-hidden="true"></div>
+
+                        <div class="drape-overlay-meta">
+                            <span class="drape-fabric-pill" id="drapeFabricTag">Woven Benarasi Silk</span>
+                            <div class="jewelry-medallion metal-gold" id="jewelryMedallion">
+                                <span class="medallion-gem"></span>
+                                <span id="drapeMetalTag">Antique Gold</span>
+                            </div>
+                        </div>
+
+                        <div class="drape-bottom-bar">
+                            <div>
+                                <small>Active Drape</small>
+                                <strong id="drapeDisplayTitle">Deep Benarasi Crimson</strong>
+                            </div>
+                            <span class="drape-hint"><i class="fa-solid fa-hand-pointer"></i> Move cursor to ripple silk</span>
+                        </div>
+                    </div>
+
+                    <!-- Fabric Selector Swatches -->
+                    <div class="drape-selector-block">
+                        <label>1. Choose Your Outfit Fabric</label>
+                        <div class="fabric-swatches" id="fabricSwatches" role="tablist" aria-label="Bridal Fabrics"></div>
+                    </div>
+
+                    <!-- Jewelry Metal Toggle -->
+                    <div class="drape-selector-block">
+                        <label>2. Pair With Jewelry Finish</label>
+                        <div class="metal-toggle" id="metalToggle" role="tablist" aria-label="Jewelry Finish">
+                            <button type="button" class="metal-btn active" data-metal="gold" role="tab" aria-selected="true">
+                                <i class="metal-dot dot-gold"></i> Antique Gold
+                            </button>
+                            <button type="button" class="metal-btn" data-metal="pearl" role="tab" aria-selected="false">
+                                <i class="metal-dot dot-pearl"></i> Kundan Pearl
+                            </button>
+                            <button type="button" class="metal-btn" data-metal="silver" role="tab" aria-selected="false">
+                                <i class="metal-dot dot-silver"></i> Oxidized Silver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Stylist Pairing Recommendation Dossier -->
+                <aside class="drape-dossier">
+                    <div class="drape-dossier-head">
+                        <span class="dossier-batch" id="drapeComboLabel">BENARASI · ANTIQUE GOLD</span>
+                        <span class="dossier-volume" id="drapeOccasionTag">Biye / Traditional Bridal</span>
+                    </div>
+
+                    <h3 id="drapeLookTitle">Velvet Maroon &amp; Burnished Zari</h3>
+                    <p class="dossier-desc" id="drapeLookDesc"></p>
+
+                    <div class="drape-pairings">
+                        <div class="pairing-chip">
+                            <span class="pairing-swatch" id="pairEyeSwatch"></span>
+                            <div>
+                                <small>Eye &amp; Lid Finish</small>
+                                <strong id="pairEyeText">Antique Zari Gold Shimmer</strong>
+                            </div>
+                        </div>
+                        <div class="pairing-chip">
+                            <span class="pairing-swatch" id="pairLipSwatch"></span>
+                            <div>
+                                <small>Lip Shade</small>
+                                <strong id="pairLipText">Royal Sindoor Velvet</strong>
+                            </div>
+                        </div>
+                        <div class="pairing-chip">
+                            <span class="pairing-icon"><i class="fa-solid fa-scissors"></i></span>
+                            <div>
+                                <small>Hair Artistry</small>
+                                <strong id="pairHairText">Sculpted Low Bun &amp; Fresh Beli Mala</strong>
+                            </div>
+                        </div>
+                        <div class="pairing-chip">
+                            <span class="pairing-swatch" id="pairNailSwatch"></span>
+                            <div>
+                                <small>Nail Pairing</small>
+                                <strong id="pairNailText">Sheer Almond Pearl Gloss</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="drape-stylist-note">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        <p id="drapeStylistTip"></p>
+                    </div>
+
+                    <div class="drape-actions">
+                        <button type="button" class="btn btn-accent" id="applyDrapeBtn">
+                            Save Pairing to Booking <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-dark" id="previewDrapeMoodBtn">
+                            Test in Lighting Lab
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studio & Products Gallery (100% Non-Human Verified) -->
+    <section id="gallery" class="section alt-bg">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Inside The Studio</span>
+                <h2>Space &amp; <em>Shelf</em></h2>
+                <p>Click any photograph to explore our quiet rooms, sanitized brushes, and botanical apothecary.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <figure class="gallery-item tall reveal" data-caption="The Makeup Bar — Curated Shades & Clean Brushes">
+                    <img src="https://images.pexels.com/photos/37356602/pexels-photo-37356602.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Flat lay of makeup cosmetics and brushes" loading="lazy">
+                    <figcaption><span>The Makeup Bar</span><i class="fa-solid fa-expand"></i></figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal" data-caption="Minimalist Styling Floor & Warm Mirrors">
+                    <img src="https://images.pexels.com/photos/3736396/pexels-photo-3736396.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Empty minimalist salon chair and interior" loading="lazy">
+                    <figcaption><span>Styling Floor</span><i class="fa-solid fa-expand"></i></figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal" data-caption="Quiet Facial Suite — Warm Linens, Candles & Eucalyptus">
+                    <img src="https://images.pexels.com/photos/8789669/pexels-photo-8789669.jpeg?auto=compress&cs=tinysrgb&w=900" alt="White candle beside folded towel and eucalyptus leaf" loading="lazy">
+                    <figcaption><span>Facial Room</span><i class="fa-solid fa-expand"></i></figcaption>
+                </figure>
+
+                <figure class="gallery-item tall reveal" data-caption="Skin Apothecary — Botanical Serums & Barrier Oils">
+                    <img src="https://images.pexels.com/photos/29675498/pexels-photo-29675498.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Minimalist skincare serum dropper bottle" loading="lazy">
+                    <figcaption><span>Skin Apothecary</span><i class="fa-solid fa-expand"></i></figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal" data-caption="Nail Bar — Glossy & Breathable Halal Polishes">
+                    <img src="https://images.pexels.com/photos/1328379/pexels-photo-1328379.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Nail polish bottles arranged on dark counter" loading="lazy">
+                    <figcaption><span>Nail Bar</span><i class="fa-solid fa-expand"></i></figcaption>
+                </figure>
+
+                <figure class="gallery-item reveal" data-caption="Sanitized Styling Combs, Clips & Brushes">
+                    <img src="https://images.pexels.com/photos/8468177/pexels-photo-8468177.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Hair styling combs and brushes flat lay" loading="lazy">
+                    <figcaption><span>Styling Kit</span><i class="fa-solid fa-expand"></i></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Client Notes -->
+    <section id="about" class="section">
+        <div class="container about-grid">
+            <div class="about-visuals reveal">
+                <div class="about-main-photo">
+                    <img src="https://images.pexels.com/photos/39384663/pexels-photo-39384663.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Minimalist skincare serum bottles arranged in natural light" loading="lazy">
+                </div>
+                <div class="about-inset-photo">
+                    <img src="https://images.pexels.com/photos/11236415/pexels-photo-11236415.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Minimalist glass fragrance and cosmetic bottle" loading="lazy">
+                </div>
+            </div>
+
+            <div class="about-content reveal">
+                <span class="eyebrow">About Maeesha Bliss</span>
+                <h2>Built around <em>unhurried</em> appointments</h2>
+                <p>
+                    We opened Maeesha Bliss because most salons felt rushed and loud. Here, we keep appointments spaced so your artist has time to ask about your hair history, skin sensitivities, and what feels naturally like you.
+                </p>
+                <p>
+                    Every brush is washed and sanitized between clients, and we only stock authentic, fragrance-mindful skincare and makeup that holds up gracefully in Bangladesh's humidity.
+                </p>
+
+                <div class="about-pillars">
+                    <div><strong>Authentic Kits</strong><span>Zero counterfeit formulas</span></div>
+                    <div><strong>Strict Hygiene</strong><span>Fresh linens &amp; clean tools</span></div>
+                    <div><strong>Clear Rates</strong><span>Quoted before we start</span></div>
+                </div>
+
+                <div class="mini-reviews" id="testimonialSlider">
+                    <div class="testimonial-viewport">
+                        <div class="testimonial-track" id="testimonialTrack">
+                            <blockquote class="testimonial-slide">
+                                <p>“Booked my reception look here—the base still looked like real skin at midnight, with zero grey cast in flash photos.”</p>
+                                <footer><strong>Tasnuba K.</strong> · Bridal Makeover</footer>
+                            </blockquote>
+                            <blockquote class="testimonial-slide">
+                                <p>“Quiet facial room, spotless tools, and nobody pressures you into buying extra creams.”</p>
+                                <footer><strong>Farhana A.</strong> · Botanical Hydra Facial</footer>
+                            </blockquote>
+                            <blockquote class="testimonial-slide">
+                                <p>“Actually listened when I asked for a light trim. My blowout stayed bouncy for three days straight.”</p>
+                                <footer><strong>Maliha R.</strong> · Haircut &amp; Blowout</footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                    <div class="review-nav">
+                        <div class="slider-dots" id="sliderDots"></div>
+                        <div class="review-arrows">
+                            <button type="button" id="prevTestimonial" aria-label="Previous note"><i class="fa-solid fa-chevron-left"></i></button>
+                            <button type="button" id="nextTestimonial" aria-label="Next note"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Studio -->
+    <section id="appointment" class="section alt-bg">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Appointments</span>
+                <h2>Reserve a <em>time</em></h2>
+                <p>Pick your treatment, custom bridal bundle, or timeline milestone. Pay at the studio via Cash, bKash, or Nagad.</p>
+            </div>
+
+            <div class="booking-layout reveal">
+                <form class="booking-form" id="bookingForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientName">Your Name *</label>
+                            <input type="text" id="clientName" name="name" placeholder="e.g., Nusrat Jahan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="clientPhone">Mobile Number *</label>
+                            <input type="tel" id="clientPhone" name="phone" placeholder="+880 17XX-XXXXXX" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="clientEmail">Email (Optional)</label>
+                            <input type="email" id="clientEmail" name="email" placeholder="nusrat@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingDate">Preferred Date *</label>
+                            <input type="date" id="bookingDate" name="date" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingService">Service or Package *</label>
+                        <select id="bookingService" name="service" required>
+                            <optgroup label="Individual Services">
+                                <option value="Haircut & Blowout" data-price="1200">Haircut &amp; Blowout — ৳1,200</option>
+                                <option value="Party & Soft Glam" data-price="3500">Party &amp; Soft Glam — ৳3,500</option>
+                                <option value="Bridal Makeover" data-price="14500">Bridal Makeover — ৳14,500</option>
+                                <option value="Botanical Hydra Facial" data-price="2800">Botanical Hydra Facial — ৳2,800</option>
+                                <option value="Gel Manicure & Care" data-price="1500">Gel Manicure &amp; Care — ৳1,500</option>
+                                <option value="Keratin & Hair Spa" data-price="4500">Keratin &amp; Hair Spa — ৳4,500</option>
+                            </optgroup>
+                            <optgroup label="Packages">
+                                <option value="Everyday Refresh Package" data-price="2400">Everyday Refresh Package — ৳2,400</option>
+                                <option value="Festive Ready Package" data-price="5800">Festive Ready Package — ৳5,800</option>
+                                <option value="Bridal Suite Package" data-price="18500">Bridal Suite Package — ৳18,500</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Preferred Time Slot *</label>
+                        <div class="time-slots" id="timeSlots">
+                            <button type="button" class="slot-pill" data-time="10:30 AM">10:30 AM</button>
+                            <button type="button" class="slot-pill active" data-time="12:00 PM">12:00 PM</button>
+                            <button type="button" class="slot-pill" data-time="2:00 PM">2:00 PM</button>
+                            <button type="button" class="slot-pill" data-time="4:00 PM">4:00 PM</button>
+                            <button type="button" class="slot-pill" data-time="6:00 PM">6:00 PM</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Optional Add-Ons</label>
+                        <div class="addons-grid">
+                            <label class="addon-chip">
+                                <input type="checkbox" class="addon-input" value="Hot Oil Scalp Massage" data-price="500">
+                                <span><i class="fa-solid fa-plus"></i> Scalp Massage <em>+৳500</em></span>
+                            </label>
+                            <label class="addon-chip">
+                                <input type="checkbox" class="addon-input" value="Soft Mink Lashes" data-price="450">
+                                <span><i class="fa-solid fa-plus"></i> Soft Lashes <em>+৳450</em></span>
+                            </label>
+                            <label class="addon-chip">
+                                <input type="checkbox" class="addon-input" value="Express Polish Change" data-price="600">
+                                <span><i class="fa-solid fa-plus"></i> Express Polish <em>+৳600</em></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingNotes">Notes (Optional)</label>
+                        <textarea id="bookingNotes" rows="2" placeholder="Skin sensitivity, color mood, gift voucher code, or custom bundle notes..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-accent btn-lg btn-full">Confirm Booking Request</button>
+                </form>
+
+                <aside class="booking-summary">
+                    <div class="summary-card">
+                        <span class="eyebrow">Booking Summary</span>
+                        <h3>Your Selection</h3>
+                        <div class="summary-rows">
+                            <div class="summary-row"><span>Treatment</span><strong id="summaryService">Haircut &amp; Blowout</strong></div>
+                            <div class="summary-row"><span>Date</span><strong id="summaryDate">Select a date</strong></div>
+                            <div class="summary-row"><span>Time</span><strong id="summaryTime">12:00 PM</strong></div>
+                            <div class="summary-row"><span>Add-Ons</span><strong id="summaryAddons">None</strong></div>
+                        </div>
+                        <div class="summary-total">
+                            <span>Estimated Total</span>
+                            <strong id="summaryTotal">৳1,200</strong>
+                        </div>
+                        <p class="summary-note">
+                            <i class="fa-regular fa-circle-check"></i> Pay via Cash, bKash, or Nagad at the studio. Free rescheduling 24 hrs prior.
+                        </p>
+                        <button type="button" class="summary-pass-preview" id="previewPassBtn">
+                            <i class="fa-solid fa-envelope-open-text"></i> Preview Wax-Sealed Studio Pass
+                        </button>
+                    </div>
+
+                    <div class="studio-info-card">
+                        <h4>Visit Our Studio</h4>
+                        <ul>
+                            <li><i class="fa-solid fa-location-dot"></i> House 14, Zindabazar, Sylhet</li>
+                            <li><i class="fa-solid fa-phone"></i> +880 1711-000000</li>
+                            <li><i class="fa-regular fa-clock"></i> Sat–Thu: 10 AM – 8 PM · Fri: 3 PM – 9 PM</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+        <div class="container faq-container">
+            <div class="section-header reveal">
+                <span class="eyebrow">Questions</span>
+                <h2>Before you <em>visit</em></h2>
+            </div>
+
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false"><span>How do Gift Vouchers work?</span><i class="fa-solid fa-plus"></i></button>
+                    <div class="faq-answer"><p>Customize and download your voucher above, then show the saved PNG or paste the voucher code in your booking notes. Vouchers remain valid for 6 months.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false"><span>Do I need to pay an advance to book?</span><i class="fa-solid fa-plus"></i></button>
+                    <div class="faq-answer"><p>Regular hair, skin, and party visits require zero advance—pay via Cash, bKash, or Nagad after your visit. For Bridal Bundles, we ask for a 20% confirmation deposit once your dates are locked.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false"><span>How early should I reserve winter bridal slots?</span><i class="fa-solid fa-plus"></i></button>
+                    <div class="faq-answer"><p>During November through February, booking 1–2 months ahead helps secure your preferred Holud, Biye, and Reception slots together.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer id="footer" class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-contact">
-                    <h3>Contact Info</h3>
-                    <p>Email: contact@maeeshabliss.com</p>
-                    <p>Phone: (123) 456-7890</p>
-                    <p>Location: 123 Bliss Street, Beauty Town</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo footer-logo">Maeesha <span>Bliss</span></a>
+                    <p>Thoughtful hair, skin, and bridal care in a calm Sylhet studio.</p>
+                    <ul class="social-links" aria-label="Social Media">
+                        <li><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                        <li><a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+                        <li><a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                    </ul>
                 </div>
-                <div class="newsletter">
-                    <h3>Subscribe to our Newsletter</h3>
-                    <form>
-                        <input type="email" placeholder="Enter your email">
-                        <button type="submit">Subscribe</button>
+
+                <div class="footer-col">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="#services">Service Menu</a></li>
+                        <li><a href="#color-story">Color Moods</a></li>
+                        <li><a href="#customizer">Bridal Customizer</a></li>
+                        <li><a href="#timeline">Prep Timeline</a></li>
+                        <li><a href="#gift-card">Gift Voucher</a></li>
+                        <li><a href="#drape-studio">Fabric Drape Studio</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <p><i class="fa-solid fa-envelope"></i> contact@maeeshabliss.com</p>
+                    <p><i class="fa-solid fa-phone"></i> +880 1711-000000</p>
+                    <p><i class="fa-solid fa-location-dot"></i> House 14, Zindabazar, Sylhet</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Seasonal Alerts</h3>
+                    <p>Eid &amp; winter bridal slot openings—never spam.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" id="newsletterEmail" placeholder="Your email" required aria-label="Email address">
+                        <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
                     </form>
                 </div>
-                <div class="footer-hours">
-                    <h3>Business Hours</h3>
-                    <p>Mon-Fri: 9 AM - 8 PM</p>
-                    <p>Sat: 10 AM - 6 PM</p>
-                    <p>Sun: Closed</p>
-                </div>
             </div>
-            <div class="container">
-            <div class="footer-info">
-                <p>© 2024 Maeesha Bliss. Crafted with care.</p>
-                <p>Created by <a href="https://github.com/maeesha87"><i class="fab fa-github"></i> Maeesha</a></p>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Maeesha Bliss.</p>
+                <p>Built by <a href="https://github.com/maeesha87" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Maeesha</a></p>
             </div>
-            <ul class="social-links">
-                <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
-                <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-                <li><a href="#"><i class="fa-brands fa-linkedin"></i></a></li>
-            </ul>
-        </div>
         </div>
     </footer>
-    <script src="path/to/your/script.js"></script>
+
+    <!-- Wax-Sealed Appointment Envelope & Calendar Pass Modal -->
+    <div class="modal-overlay" id="bookingModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="envelope-stage" id="envelopeStage">
+            <button type="button" class="envelope-close-top" id="closeModal" aria-label="Close">&times;</button>
+
+            <!-- Sealed Stationery State -->
+            <div class="wax-envelope" id="waxEnvelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-letter-peek">
+                    <span>Maeesha <em>Bliss</em></span>
+                    <small>Appointment Pass</small>
+                </div>
+                <div class="envelope-front-pocket"></div>
+                <div class="envelope-flap"></div>
+
+                <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Break wax seal to reveal appointment pass">
+                    <span class="wax-seal-ring"></span>
+                    <span class="wax-seal-monogram">MB</span>
+                </button>
+
+                <div class="envelope-caption">
+                    <span class="eyebrow">Confirmation Letter Ready</span>
+                    <p>Tap the wax seal to open your studio pass</p>
+                </div>
+            </div>
+
+            <!-- Unsealed Luxury Appointment Pass -->
+            <div class="modal-card pass-card" id="appointmentPassCard">
+                <div class="pass-top">
+                    <div>
+                        <span class="eyebrow">Confirmed Studio Pass</span>
+                        <h3>Maeesha <em>Bliss</em></h3>
+                    </div>
+                    <div class="pass-qr-wrap" id="passQrWrap" title="Studio Check-in Pass"></div>
+                </div>
+
+                <p class="modal-ref">Booking Ref: <strong id="modalRefCode">MB-0000</strong></p>
+                <div class="modal-details" id="modalDetails"></div>
+
+                <div class="pass-actions">
+                    <button type="button" class="btn btn-accent btn-full" id="downloadIcsBtn">
+                        <i class="fa-regular fa-calendar-plus"></i> Save to Calendar (.ics)
+                    </button>
+                    <button type="button" class="btn btn-outline-dark btn-full" id="modalDoneBtn">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="">
+            <p id="lightboxCaption"></p>
+        </div>
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
 </body>
 </html>
